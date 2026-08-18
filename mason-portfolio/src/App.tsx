@@ -10,6 +10,8 @@ type Project = {
   summary: string;
   bullets: string[];
   stack: string[];
+  github?: string;
+  video?: string;
 };
 
 export default function PortfolioWebsite() {
@@ -31,7 +33,8 @@ export default function PortfolioWebsite() {
         "Embedded Systems (ESP32, MTCH6301)",
         "Tolerance Analysis",
         "Rapid Prototyping",
-        "FPGA Design"
+        "FPGA Design",
+        "NVIDIA Jetson Orin Nano",
       ],
       Tools: ["Microsoft Office Suite", "Google Suite", "Git", "GitHub"],
       Languages: ["C++", "Python", "SQL", "R"],
@@ -45,6 +48,9 @@ export default function PortfolioWebsite() {
         "Pandas",
         "PyTorch",
         "Hugging Face",
+        "TensorRT",
+        "CUDA",
+        "ONNX",
       ],
       Certifications: [
         "SolidWorks Mechanical Associates",
@@ -59,6 +65,34 @@ export default function PortfolioWebsite() {
 
   const projects = useMemo<Project[]>(
     () => [
+      {
+        title: "Jetson Edge Vision Pipeline",
+        role: "Edge AI / Computer Vision Engineer",
+        period: "May 2026 – August 2026",
+        image: "/images/jetson.jpg",
+        summary:
+          "Developed and optimized a real-time object detection pipeline on an NVIDIA Jetson Orin Nano using YOLOv8, TensorRT, CUDA, and OpenCV, achieving approximately 30 FPS with INT8 inference on embedded hardware.",
+        bullets: [
+          "Deployed a YOLOv8n object detection model on an NVIDIA Jetson Orin Nano for real-time edge inference.",
+          "Converted the model through ONNX and optimized TensorRT engines using FP16 and INT8 precision.",
+          "Improved end-to-end pipeline performance to approximately 30 FPS through inference and post-processing optimization.",
+          "Built a real-time USB camera pipeline using OpenCV and GStreamer.",
+          "Profiled inference latency, power consumption, and thermals to evaluate embedded deployment performance.",
+        ],
+        stack: [
+          "Python",
+          "Jetson Orin Nano",
+          "YOLOv8",
+          "TensorRT",
+          "CUDA",
+          "ONNX",
+          "OpenCV",
+          "PyCUDA",
+          "Edge AI",
+        ],
+        github: "https://github.com/mtbuffum/jetson-edge-vision-pipeline",
+        video: "https://drive.google.com/file/d/1KDJiy1WzHKc1CJWs9nQXt64h87lVQ0z1/view",
+      },
       {
         title: "Wobbler Engine CAD Project",
         role: "Mechanical Design Engineer",
@@ -466,6 +500,32 @@ export default function PortfolioWebsite() {
                       </span>
                     ))}
                   </div>
+
+                  {(project.github || project.video) && (
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-2xl border border-white/15 bg-slate-900/70 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-800"
+                        >
+                          View GitHub
+                        </a>
+                      )}
+
+                      {project.video && (
+                        <a
+                          href={project.video}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-2xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-400"
+                        >
+                          Watch Demo
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
